@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import '../App.css';
+import logo from '../assets/logo.png';
+import searchIcon from '../assets/search.png';
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 
   const handleLogout = () => {
     setShowLogoutModal(true);
@@ -19,106 +23,58 @@ const Dashboard = () => {
   };
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      backgroundColor: '#f5f5f5',
-      padding: '20px',
-      display: 'flex',
-      flexDirection: 'column'
-    }}>
-      <div style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        padding: '40px 20px'
-      }}>
-        <h2 style={{ color: '#333', marginTop: 0 }}>Dashboard</h2>
-        <p style={{ color: '#666', fontSize: '16px' }}>Welcome to your dashboard!</p>
-      </div>
-      
-      <div style={{
-        marginTop: 'auto',
-        display: 'flex',
-        justifyContent: 'center',
-        paddingBottom: '40px'
-      }}>
-        <button 
-          onClick={handleLogout}
-          style={{
-            padding: '10px 20px',
-            backgroundColor: '#e74c3c',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            fontSize: '16px',
-            fontWeight: '500'
-          }}
-        >
-          Logout
-        </button>
-      </div>
-
-      {showLogoutModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.5)',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 1000
-        }}>
-          <div style={{
-            backgroundColor: 'white',
-            padding: '30px',
-            borderRadius: '8px',
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
-            maxWidth: '400px',
-            width: '90%',
-            textAlign: 'center'
-          }}>
-            <h3 style={{ color: '#333', marginTop: 0, marginBottom: '20px' }}>Confirm Logout</h3>
-            <p style={{ color: '#666', marginBottom: '30px' }}>Are you sure you want to logout?</p>
-            <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
-              <button
-                onClick={confirmLogout}
-                style={{
-                  padding: '10px 20px',
-                  backgroundColor: '#e74c3c',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontSize: '16px',
-                  fontWeight: '500'
-                }}
-              >
-                Logout
-              </button>
-              <button
-                onClick={cancelLogout}
-                style={{
-                  padding: '10px 20px',
-                  backgroundColor: '#95a5a6',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontSize: '16px',
-                  fontWeight: '500'
-                }}
-              >
-                Cancel
-              </button>
-            </div>
+    <div className="dashboard-bg">
+      {/* Nav Bar */}
+      <nav className="dashboard-navbar">
+        <div className="dashboard-navbar-left">
+          <img src={logo} alt="Logo" className="dashboard-navbar-logo" />
+        </div>
+        <div className="dashboard-navbar-search-profile">
+          <div className="dashboard-navbar-search">
+            <img src={searchIcon} alt="Search" className="dashboard-navbar-search-img" />
+            <input className="dashboard-navbar-search-input" type="text" placeholder="Search..." />
+          </div>
+          <div className="dashboard-profile-dropdown-container">
+            <button className="dashboard-navbar-btn" onClick={() => setShowProfileDropdown(v => !v)}>
+              Profile
+            </button>
+            {showProfileDropdown && (
+              <div className="dashboard-profile-dropdown">
+                <button className="dashboard-profile-dropdown-item" onClick={() => { setShowProfileDropdown(false); navigate('/profile'); }}>Show Profile</button>
+                <button className="dashboard-profile-dropdown-item" onClick={() => { setShowProfileDropdown(false); handleLogout(); }}>Logout</button>
+              </div>
+            )}
           </div>
         </div>
-      )}
-    </div>
-  );
-};
+      </nav>
 
-export default Dashboard;
+      {/* Dashboard Content */}
+      <div className="dashboard-content-wrapper">
+              {/* Logout Modal */}
+              {showLogoutModal && (
+                <div className="dashboard-logout-modal-bg">
+                  <div className="dashboard-logout-modal">
+                    <h3>Confirm Logout</h3>
+                    <p>Are you sure you want to logout?</p>
+                    <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+                      <button className="dashboard-profile-dropdown-item" onClick={confirmLogout}>Logout</button>
+                      <button className="dashboard-profile-dropdown-item" onClick={cancelLogout}>Cancel</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+        <div className="dashboard-content">
+          <h2 className="dashboard-title">Welcome back, Jc!</h2>
+          <p className="dashboard-desc">
+            You've successfully logged in to your <b>PAWthway Dashboard</b> — your digital path to smarter veterinary care. From here, you can browse nearby clinics, schedule appointments, and manage your pet's health records.
+          </p>
+          <button className="dashboard-explore-btn" onClick={() => navigate('/clinics')}>
+            Explore Clinics
+          </button>
+        </div>
+      </div>
+    </div>
+    );
+    };
+    
+    export default Dashboard;

@@ -18,6 +18,19 @@ const Login = () => {
         password: password
       });
 
+      const returnedName =
+        response?.data?.full_name ||
+        response?.data?.fullName ||
+        response?.data?.name ||
+        response?.data?.user?.full_name ||
+        response?.data?.user?.fullName ||
+        response?.data?.user?.name;
+
+      if (returnedName) {
+        localStorage.setItem('full_name', returnedName.trim());
+        localStorage.setItem('userName', returnedName.trim());
+      }
+
       // 2. If successful, save the user info/token and go to Dashboard
       console.log("Login Success:", response.data);
       alert("Welcome back!");

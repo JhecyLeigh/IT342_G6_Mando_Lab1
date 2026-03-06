@@ -14,10 +14,13 @@ const Register = () => {
     e.preventDefault();
     try {
       const response = await axios.post('http://localhost:8080/api/auth/register', {
+        full_name: fullName,
         fullName: fullName,
         email: email,
         password: password
       });
+      localStorage.setItem('full_name', fullName.trim());
+      localStorage.setItem('userName', fullName.trim());
       console.log("Registration Success:", response.data);
       alert("Registration successful!");
       navigate('/login');

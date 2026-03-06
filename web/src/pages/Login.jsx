@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import logo from '../assets/logo.png';
+import '../App.css';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -26,47 +28,33 @@ const Login = () => {
   };
 
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      minHeight: '100vh',
-      backgroundColor: '#f5f5f5'
-    }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '40px',
-        borderRadius: '8px',
-        boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
-        maxWidth: '400px',
-        width: '100%'
-      }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '30px', color: '#333' }}>Login</h2>
+    <div className="login-modal-bg">
+      <div className="login-modal">
+        <img src={logo} alt="Logo" className="login-modal-logo" />
+        <h3 className="login-modal-title">LOGIN</h3>
         <form onSubmit={handleLogin}>
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', color: '#555' }}>Email:</label>
+          <div className="login-modal-field">
+            <label>Email:</label>
             <input 
               type="email" 
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
-              required 
-              style={{ display: 'block', width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '4px', boxSizing: 'border-box', fontSize: '14px' }}
+              required
             />
           </div>
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', color: '#555' }}>Password:</label>
+          <div className="login-modal-field">
+            <label>Password:</label>
             <input 
               type="password" 
               value={password} 
               onChange={(e) => setPassword(e.target.value)} 
-              required 
-              style={{ display: 'block', width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '4px', boxSizing: 'border-box', fontSize: '14px' }}
+              required
             />
           </div>
-          <button type="submit" style={{ width: '100%', padding: '10px', backgroundColor: '#646cff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '16px', fontWeight: '500' }}>Login</button>
+          <button type="submit" className="green-btn login-modal-btn">Login</button>
         </form>
-        <p style={{ marginTop: '20px', textAlign: 'center', color: '#666', fontSize: '14px' }}>
-          Don't have an account? <Link to="/register" style={{ color: '#646cff', textDecoration: 'none', fontWeight: '500' }}>Register</Link>
+        <p className="login-modal-register">
+          Don't have an account? <Link to="/register">Register</Link>
         </p>
       </div>
     </div>
